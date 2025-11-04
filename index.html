@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>One_Oy Laundry</title>
+  <style>
+    :root {
+      --ungu-lembut: #A88BEB;
+      --ungu-muda: #D2B7FF;
+      --oranye-lembut: #FFB6A9;
+      --putih: #ffffff;
+      --text: #2e2a3a;
+      --hijau-wa: #25D366;
+      --hijau-wa-dark: #128C7E;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, var(--ungu-lembut), var(--ungu-muda));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* gelembung sabun dekorasi */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      animation: float 6s ease-in-out infinite;
+      backdrop-filter: blur(2px);
+    }
+    .bubble:nth-child(1) { width: 60px; height: 60px; top: 10%; left: 5%; animation-delay: 0s;}
+    .bubble:nth-child(2) { width: 80px; height: 80px; top: 15%; right: 10%; animation-delay: 1s;}
+    .bubble:nth-child(3) { width: 40px; height: 40px; bottom: 20%; left: 15%; animation-delay: 2s;}
+    .bubble:nth-child(4) { width: 50px; height: 50px; bottom: 10%; right: 20%; animation-delay: 3s;}
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(-15px); opacity: 1; }
+    }
+
+    /* kotak utama */
+    .card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6));
+      color: var(--text);
+      border-radius: 28px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      padding: 36px 24px 42px;
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      transition: all 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .title {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--oranye-lembut);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #5e4b8b;
+      margin-bottom: 24px;
+    }
+
+    .icon-laundry {
+      width: 80px;
+      margin-bottom: 12px;
+      animation: spin 4s linear infinite alternate;
+    }
+    @keyframes spin {
+      0% { transform: rotate(-5deg); }
+      100% { transform: rotate(5deg); }
+    }
+
+    .list {
+      background: rgba(210, 183, 255, 0.3);
+      border-radius: 16px;
+      padding: 16px 20px;
+      text-align: left;
+      margin: 0 auto 20px;
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .list h3 {
+      margin-top: 0;
+      color: var(--oranye-lembut);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .list ul {
+      list-style: "✨ ";
+      margin: 0;
+      padding-left: 16px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--oranye-lembut), #FFAFAF);
+      color: var(--putih);
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 14px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 10px rgba(255, 182, 169, 0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .price:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-wa {
+      background: linear-gradient(90deg, var(--hijau-wa), var(--hijau-wa-dark));
+      color: var(--putih);
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.25s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .btn-wa:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-wa svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Gelembung sabun -->
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+
+  <div class="card">
+    <div style="text-align: center; margin-top: 20px;">
+      <img src="WhatsApp Image 2025-10-31 at 22.28.24.jpeg" alt="Logo Laundry" style="width: 180px; height: 180px; object-fit: contain; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    </div>
+   
+    <h1 class="title">One_Oy Laundry</h1>
+    <p class="subtitle">Bersih • Wangi • Rapi • Siap Pakai</p>
+
+    <div class="list">
+      <h3>Kami Melayani:</h3>
+      <ul>
+        <li>Cuci + Lipat</li>
+        <li>Cuci + Setrika + Lipat</li>
+        <li>Setrika + Lipat</li>
+      </ul>
+    </div>
+
+    <div class="price">Harga Mulai Dari Rp. 5.000</div>
+
+    <a
+      class="btn-wa"
+      href="https://wa.me/62895336305096?text=Halo%20One_Oy%20Laundry!%20Saya%20ingin%20tanya%20layanan%20dan%20harga%20laundry%20ya."
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M20.5 3.5C19.1 2.1 17.2 1.25 15.2 1.25 9.45 1.25 4.75 5.95 4.75 11.7c0 1.75.45 3.4 1.25 4.85L3 21l4.75-2.25c1.4.75 2.95 1.15 4.5 1.15 5.75 0 10.45-4.7 10.45-10.45 0-2-0.85-3.9-2.15-5.25z"/>
+        <path fill="#25D366" d="M17.2 14.8c-.45 1.2-1.6 2.2-2.8 2.6-.95.3-1.95.45-4.1-.55-2.15-1-3.5-2.9-3.9-3.3-.4-.4-1-.95-1-1.95 0-1 .55-1.5.8-1.85.25-.35.55-.45.9-.45.35 0 .7 0 1 .05.35.05.8-.1 1.25.95.45 1.05 1.6 2.45 1.7 2.65.1.2.15.45 0 .75-.15.3-.25.5-.45.75-.2.25-.4.45-.55.7-.15.25-.05.5.1.65.15.15.6.95 1.6 1.6 1.05.7 1.85.9 2.15 1 .3.05.55.05.8-.05.25-.1 1.05-.45 1.6-1.05.55-.6.6-1.05.55-1.15-.05-.1-.2-.15-.45-.25z"/>
+      </svg>
+      Chat via WhatsApp
+    </a>
+  </div>
+</body>
+</html>
